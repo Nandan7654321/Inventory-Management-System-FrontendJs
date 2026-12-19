@@ -9,6 +9,7 @@ const theme = createTheme({
   shape: { borderRadius: 8 },
   typography: {
     h4: { fontWeight: 700 },
+    button: { textTransform: "none" },
   },
 });
 
