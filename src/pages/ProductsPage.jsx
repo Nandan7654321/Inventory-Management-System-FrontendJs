@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
 import {
   Alert,
   Box,
+  Button,
   LinearProgress,
   Paper,
+  Snackbar,
   Stack,
   Table,
   TableBody,
@@ -13,30 +14,47 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { useEffect, useState } from "react";
 import PageHeader from "../components/PageHeader";
-import SummaryCard from "../components/products/SummaryCard";
 import { StatusBadge, StockBadge } from "../components/products/ProductBadges";
-import { getProducts, getProductSummary } from "../services/productService";
+import ProductFormDialog from "../components/products/ProductFormDialog";
+import SummaryCard from "../components/products/SummaryCard";
 import { getErrorMessage } from "../services/apiClient";
+import { getCategories } from "../services/categoryService";
+import { getProducts, getProductSummary } from "../services/productService";
 import { formatPrice } from "../utils/format";
 
 export default function ProductsPage() {
+  // Data from the API
   const [products, setProducts] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [summary, setSummary] = useState(null);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // The add / edit pop-up
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+
+  // The success message
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     async function load() {
+      setLoading(true);
+      setError("");
       try {
-        const [list, summaryData] = await Promise.all([
+        const [list, summaryData, categoryList] = await Promise.all([
           getProducts(),
           getProductSummary(),
+          getCategories(),
         ]);
         setProducts(list.items);
         setTotalCount(list.totalCount);
         setSummary(summaryData);
+        setCategories(categoryList);
       } catch (err) {
         setError(getErrorMessage(err));
       } finally {
@@ -44,13 +62,38 @@ export default function ProductsPage() {
       }
     }
     load();
-  }, []);
+  }, [reloadKey]);
+
+  function openAdd() {
+    setEditingProduct(null);
+    setDialogOpen(true);
+  }
+
+  function openEdit(product) {
+    setEditingProduct(product);
+    setDialogOpen(true);
+  }
+
+  function handleSaved() {
+    setDialogOpen(false);
+    setMessage(
+      editingProduct
+        ? "Product updated successfully."
+        : "Product added successfully.",
+    );
+    setReloadKey(reloadKey + 1);
+  }
 
   return (
     <Stack spacing={3}>
       <PageHeader
         title="Products"
         subtitle="Manage product details, stock and availability"
+        action={
+          <Button variant="contained" onClick={openAdd}>
+            + Add product
+          </Button>
+        }
       />
 
       {loading && <LinearProgress />}
@@ -100,6 +143,7 @@ export default function ProductsPage() {
                   <TableCell align="right">Unit price</TableCell>
                   <TableCell>Quantity</TableCell>
                   <TableCell>Status</TableCell>
+                  <TableCell>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -122,6 +166,15 @@ export default function ProductsPage() {
                     <TableCell>
                       <StatusBadge isActive={p.isActive} />
                     </TableCell>
+                    <TableCell>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        onClick={() => openEdit(p)}
+                      >
+                        Edit
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -132,6 +185,25 @@ export default function ProductsPage() {
           </Typography>
         </div>
       )}
+
+      {dialogOpen && (
+        <ProductFormDialog
+          product={editingProduct}
+          categories={categories}
+          onClose={() => setDialogOpen(false)}
+          onSaved={handleSaved}
+        />
+      )}
+
+      <Snackbar
+        open={Boolean(message)}
+        autoHideDuration={4000}
+        onClose={() => setMessage("")}
+      >
+        <Alert severity="success" onClose={() => setMessage("")}>
+          {message}
+        </Alert>
+      </Snackbar>
     </Stack>
   );
 }
