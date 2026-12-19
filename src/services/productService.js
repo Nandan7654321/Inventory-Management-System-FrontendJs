@@ -25,3 +25,7 @@ export async function updateProduct(id, data) {
   const response = await apiClient.put(`/api/products/${id}`, data);
   return response.data;
 }
+
+export async function deleteProduct(id) {
+  await apiClient.delete(`/api/products/${id}`);
+}
