@@ -15,3 +15,13 @@ export async function getProductSummary() {
   const response = await apiClient.get("/api/products/summary");
   return response.data;
 }
+
+export async function createProduct(data) {
+  const response = await apiClient.post("/api/products", data);
+  return response.data;
+}
+
+export async function updateProduct(id, data) {
+  const response = await apiClient.put(`/api/products/${id}`, data);
+  return response.data;
+}
