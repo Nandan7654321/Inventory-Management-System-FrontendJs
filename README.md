@@ -1,16 +1,93 @@
-# React + Vite
+# Inventory Management System – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based Inventory Management System built using **React.js and Vite**. It provides an interface to manage products, categories, stock availability and inventory information.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- REST API Integration
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Product management (Create, Read, Update, Delete)
+- Category management
+- Product search and filtering
+- Stock availability and status tracking
+- Inventory dashboard with summary information
+- Responsive user interface
+- Backend API integration
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+Navigate to the project:
+
+```bash
+cd YOUR_FRONTEND_FOLDER
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```text
+src/
+├── assets/
+├── components/
+├── pages/
+├── services/
+├── App.jsx
+└── main.jsx
+```
+
+*Note: Adjust the structure above to match the actual source folders.*
+
+## Backend Integration
+
+This frontend communicates with an ASP.NET Core Web API through HTTP requests to retrieve and manage inventory data.
+
+Configure the API base URL if the application uses a Vite environment variable:
+
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+Replace the URL with your actual backend address.
+
+## License
+
+This project is developed for inventory management and educational purposes.
